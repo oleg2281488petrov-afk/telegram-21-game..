@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram 21 Pro</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="dealer-section">
+            <h2>Дилер: <span id="dealer-score">0</span> <span id="dealer-emotion">🤖</span></h2>
+            <div class="cards-container" id="dealer-cards"></div>
+        </div>
+
+        <div class="table-center">
+            <div class="deck-pile" id="main-deck">
+                <div class="deck-card"></div>
+                <div class="deck-card"></div>
+                <div class="deck-card"></div>
+            </div>
+            <div class="status-message" id="status-text">Нажмите «Старт»</div>
+        </div>
+
+        <div class="player-section">
+            <div class="cards-container" id="player-cards"></div>
+            <h2>Вы: <span id="player-score">0</span> 👀</h2>
+        </div>
+
+        <div class="emoji-reactions">
+            <button onclick="sendEmoji('😎')">😎</button>
+            <button onclick="sendEmoji('🔥')">🔥</button>
+            <button onclick="sendEmoji('😭')">😭</button>
+            <button onclick="sendEmoji('🤑')">🤑</button>
+        </div>
+
+        <div class="controls">
+            <button id="btn-hit" class="btn hidden">Еще 🖐️</button>
+            <button id="btn-stand" class="btn hidden">Хватит 🛑</button>
+            <button id="btn-start" class="btn action-btn">Старт 🃏</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<script src="script.js"></script>

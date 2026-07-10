@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #11382b;
+    background-image: radial-gradient(#1a5342 30%, #0a221a);
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 20px;
+}
+
+.dealer-section, .player-section {
+    text-align: center;
+}
+
+h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+h2 span {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    min-height: 110px;
+    margin: 10px 0;
+    perspective: 1000px;
+}
+
+/* --- ЦЕНТР СТОЛА И КОЛОДА --- */
+.table-center {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+
+.deck-pile {
+    position: relative;
+    width: 65px;
+    height: 95px;
+}
+
+/* Создаем эффект стопки карт в колоде */
+.deck-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #800000;
+    border: 2px solid white;
+    border-radius: 6px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+.deck-card:nth-child(2) { transform: translate(-2px, -2px); }
+.deck-card:nth-child(3) { transform: translate(-4px, -4px); }
+
+/* --- ДИНАМИЧЕСКАЯ КАРТА --- */
+.card-wrapper {
+    width: 68px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    /* Начальное состояние: лежит в колоде */
+    opacity: 0;
+}
+
+/* Когда карта летит и переворачивается */
+.card-wrapper.animated {
+    opacity: 1;
+}
+
+.card-wrapper.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.card-back {
+    background: #9d0208;
+    border: 2px solid white;
+    background-image: repeating-linear-gradient(45deg, #370000 0px, #370000 2px, transparent 2px, transparent 6px);
+}
+
+.card-front {
+    background: white;
+    color: black;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+    font-weight: bold;
+}
+
+.card-front.red { color: #d62828; }
+.card-corner { font-size: 0.9rem; line-height: 1; display: flex; flex-direction: column; align-items: center; }
+.card-center-suit { font-size: 1.6rem; text-align: center; align-self: center; }
+
+/* --- ЭМОДЗИ РЕАКЦИИ --- */
+.emoji-reactions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.emoji-reactions button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.emoji-reactions button:active {
+    transform: scale(1.4);
+}
+
+/* Летающие смайлики на экране */
+.floating-emoji {
+    position: absolute;
+    font-size: 2.5rem;
+    bottom: 80px;
+    animation: floatUp 1.5s ease-out forwards;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+    100% { transform: translateY(-200px) scale(1); opacity: 0; }
+}
+
+/* --- ИНТЕРФЕЙС --- */
+.status-message {
+    flex: 1;
+    text-align: center;
+    font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    margin-left: 15px;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls { display: flex; gap: 10px; }
+.btn {
+    flex: 1; padding: 14px; font-size: 1rem; font-weight: bold;
+    border: none; border-radius: 12px; background: rgba(255,255,255,0.1);
+    color: white; border: 1px solid rgba(255,255,255,0.2);
+}
+.btn:active { transform: scale(0.97); }
+.action-btn { background: #ffd700; color: #0a221a; border: none; }
+.hidden { display: none !important; }
